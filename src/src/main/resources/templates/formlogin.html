@@ -34,6 +34,19 @@
                     Usuario o contraseña incorrectos.
                 </div>
 
+                <div class="border border-secondary rounded-3 p-3 mb-3 small" role="note">
+                    <p class="fw-semibold text-uppercase text-white-50 mb-2">Cuentas de demostración</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="button" class="btn btn-sm btn-outline-light js-demo" data-u="admin" data-p="admin">
+                            <i class="bi bi-shield-lock me-1"></i>Administrador · admin / admin
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-light js-demo" data-u="user" data-p="user">
+                            <i class="bi bi-person me-1"></i>Cliente · user / user
+                        </button>
+                    </div>
+                    <p class="text-white-50 mb-0 mt-2">Pulsa una cuenta para rellenar el formulario.</p>
+                </div>
+
                 <form th:action="@{/login}" method="post" class="login-form">
 
                     <div>
@@ -69,5 +82,14 @@
         </div>
         </section>
     </main>
+    <script>
+        document.querySelectorAll('.js-demo').forEach(function (b) {
+            b.addEventListener('click', function () {
+                document.getElementById('username').value = b.dataset.u;
+                document.getElementById('password').value = b.dataset.p;
+                document.getElementById('password').focus();
+            });
+        });
+    </script>
 </body>
 </html>

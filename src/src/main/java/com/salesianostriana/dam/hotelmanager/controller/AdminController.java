@@ -63,7 +63,7 @@ public class AdminController {
 		
 		model.addAttribute("llegadasHoy", llegadasHoy);
 		model.addAttribute("hoy", hoy);
-		return "/admin/admininicio";
+		return "admin/admininicio";
 	}
 	
 	@GetMapping("/admin/editar/reserva/{id}")
@@ -169,7 +169,7 @@ public class AdminController {
 	public String listarReservas(Model model) {
 		model.addAttribute("reservas", reservaService.findAll());
 		model.addAttribute("estados", EstadoReserva.values());
-		return "/admin/reservas";
+		return "admin/reservas";
 	}
 	   
 	   @PostMapping("/admin/{id}/cambiar/estado")
@@ -220,7 +220,7 @@ public class AdminController {
 		    	return "redirect:/admin/habitaciones";
 		    }
 		    model.addAttribute("habitacion", habitacion.get());
-		    return "/admin/formulariohabitacion";
+		    return "admin/formulariohabitacion";
 		}
 
 	   @PostMapping("/admin/editar/habitacion/{id}")
@@ -317,7 +317,7 @@ public class AdminController {
 	   @GetMapping("/admin/clientes")
 	    public String listarClientes(Model model) {
 	        model.addAttribute("clientes", clienteService.findByRolNot(RolUsuario.ADMIN));
-	        return "/admin/clientes";
+	        return "admin/clientes";
 	    }
 	   
 	   @PostMapping("/admin/{dni}/eliminar/cliente")
@@ -359,7 +359,7 @@ public class AdminController {
 			todas.sort((h1, h2) -> Integer.compare(ordenTipo(h1.getTipo()), ordenTipo(h2.getTipo())));
 	 
 			model.addAttribute("habitaciones", todas);
-			return "/admin/habitaciones";
+			return "admin/habitaciones";
 		}
 
 		// ordenarlas para que se muestre bien la lista
@@ -377,13 +377,13 @@ public class AdminController {
 	   @GetMapping("/admin/servicios")
 	   public String listarServicios(Model model) {
 		   model.addAttribute("servicios", servicioService.findAll());
-		   return "/admin/servicios";
+		   return "admin/servicios";
 	   }
 	   
 	   @GetMapping("/admin/planescomida")
 	   public String listarPlanesComida(Model model) {
 		   model.addAttribute("planes", planComidaService.findAll());
-		   return "/admin/planescomida";
+		   return "admin/planescomida";
 	   }
 	   
 	   @PostMapping("/admin/agregar/servicio")
@@ -406,7 +406,7 @@ public class AdminController {
 			   return "redirect:/admin/servicios";
 		   }
 		   model.addAttribute("servicio", servicio.get());
-		   return "/admin/formularioservicio";
+		   return "admin/formularioservicio";
 	   }
 
 	   @PostMapping("/admin/editar/servicio/{id}")
@@ -438,7 +438,7 @@ public class AdminController {
 		   }
 		   model.addAttribute("plan", plan.get());
 		   model.addAttribute("tipos", PlanComidaEnum.values());
-		   return "/admin/formularioplancomida";
+		   return "admin/formularioplancomida";
 	   }
 
 	   @PostMapping("/admin/editar/plancomida/{id}")
