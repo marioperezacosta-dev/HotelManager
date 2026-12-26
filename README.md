@@ -1,12 +1,14 @@
+# HotelManager — Hospedium
 
+> Aplicación web de gestión hotelera con Spring Boot 4: reservas para el cliente y panel completo para el administrador.
 
-# HotelManagerV2 — Hospedium
+**Demo:** https://hotelmanager-04n8.onrender.com (fuera de horario laboral puede tardar hasta 2 min en arrancar)
 
-> Aplicación web de gestión hotelera construida con Spring Boot 3. Panel de admin completo, reservas inteligentes y experiencia de cliente pulida. Sin bases de datos externas, arranca en segundos.
+![Portada de Hospedium](https://marioperezacosta-dev.github.io/img/hotelmanager.webp)
 
 ---
 
-## Stack
+## Qué es
 
 HotelManager es una aplicación para gestionar un hotel: habitaciones, clientes, reservas, servicios y planes de comida. Incluye un área de administración para consultar y actualizar esta información.
 
@@ -29,7 +31,7 @@ Proyecto académico desarrollado aplicando programación orientada a objetos, ar
 | Tecnología | Uso |
 |---|---|
 | Java 21 | Lenguaje principal |
-| Spring Boot | Framework de aplicación |
+| Spring Boot 4 | Framework de aplicación |
 | Thymeleaf | Plantillas web del servidor |
 | Spring Security | Autenticación y autorización |
 | Maven | Gestión de dependencias y compilación |
@@ -52,18 +54,18 @@ En Windows:
 .\mvnw.cmd spring-boot:run
 ```
 
-La aplicación estará disponible en `http://localhost:9000`. La base de datos se crea automáticamente al iniciar la aplicación.
+La aplicación estará disponible en `http://localhost:8080`. La base de datos se crea automáticamente al iniciar la aplicación.
 
 ---
 
-## 👥 Autor
+## 🔑 Usuarios de prueba
 
 | Rol | Usuario | Contraseña |
 |-----|---------|------------|
 | 🔑 Administrador | `admin` | `admin` |
 | 👤 Cliente | `user` | `user` |
 
-Consola H2 → `http://localhost:9000/h2-console`
+Consola H2 → `http://localhost:8080/h2-console`
 
 ---
 
@@ -140,5 +142,10 @@ Spring Security gestiona la autenticación con dos roles diferenciados (`ADMIN` 
 - Arquitectura limpia por capas con patrón Service Layer
 - Código comentado en las partes más complejas
 - Diseño responsive (Bootstrap 5)
-- Preloader de carga y mensajes de error amigables
-- Rama activa en Git: `main`
+- Indicador de carga y mensajes de error claros
+
+---
+
+## 👥 Autor
+
+**Mario Pérez Acosta** · [Portfolio](https://marioperezacosta-dev.github.io) · [GitHub](https://github.com/marioperezacosta-dev) · [LinkedIn](https://www.linkedin.com/in/mario-perez-acosta-0271153a0/)

@@ -10,7 +10,7 @@
 	<link th:href="@{/css/app.css}" rel="stylesheet">
 	<style>
 		.ov-preloader {
-		    background-color: rgb(0, 0, 0) !important;
+		    background-color: #142c25 !important;
 		    z-index: 999999 !important;
 		    height: 100% !important;
 		    width: 100%;
@@ -22,17 +22,20 @@
 		}
 
 		.ov-preloader .ov-icon {
-		    width: 100px !important;
-		    height: 100px !important;
+		    width: 56px !important;
+		    height: 56px !important;
 		    position: absolute !important;
 		    left: 50%;
 		    top: 50%;
-		    background-image: url(../img/iconloading.gif);
-		    background-repeat: no-repeat;
-		    background-position: center !important;
-		    -webkit-background-size: cover !important;
-		    background-size: cover !important;
-		    margin: -50px 0 0 -50px !important;
+		    margin: -28px 0 0 -28px !important;
+		    border: 3px solid rgba(255, 255, 255, .2);
+		    border-top-color: #e5bf88;
+		    border-radius: 50%;
+		    animation: ov-giro .9s linear infinite;
+		}
+
+		@keyframes ov-giro {
+		    to { transform: rotate(360deg); }
 		}
 
 		.ov-preloader-hidden {
